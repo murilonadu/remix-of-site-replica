@@ -65,5 +65,18 @@
     setTimeout(start, 2500); // segurança: se o Meta demorar, a Utmify sobe mesmo assim
     })();
   </script>
+  <!-- Microsoft Clarity (mapa de calor). Só carrega depois que a página terminou de carregar, para não disputar com o Meta e a Utmify -->
+  <script>
+    (function(c,l,a,r,i){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      function load(){
+        if (load.done) return; load.done = 1;
+        var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        l.body.appendChild(t);
+      }
+      if (l.readyState === "complete") setTimeout(load, 1500);
+      else c.addEventListener("load", function(){ setTimeout(load, 1500); });
+    })(window, document, "clarity", "script", "ttxko1mvs0");
+  </script>
 </body>
 </html>
