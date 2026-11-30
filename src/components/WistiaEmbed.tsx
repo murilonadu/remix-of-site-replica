@@ -3,7 +3,7 @@ import { useEffect, memo } from "react";
 /**
  * Player padrão da Wistia (mesmo código de incorporação, com a configuração feita na Wistia, ex.: autoplay).
  * O espaço do vídeo é reservado desde o início (sem a página "pular"), e os scripts da Wistia
- * só são carregados logo depois que a página termina de abrir, para não atrasar a primeira tela.
+ * só são carregados quando a pessoa começa a usar a página (ou após 8 s), para não atrasar a primeira tela.
  */
 const WistiaEmbed = memo(({ mediaId, aspect = "0.5625" }: { mediaId: string; aspect?: string }) => {
   useEffect(() => {
@@ -19,16 +19,24 @@ const WistiaEmbed = memo(({ mediaId, aspect = "0.5625" }: { mediaId: string; asp
       add("https://fast.wistia.com/player.js");
       add(`https://fast.wistia.com/embed/${mediaId}.js`, true);
     };
-    const start = () => {
-      const ric = (window as any).requestIdleCallback as ((cb: () => void, o?: { timeout: number }) => number) | undefined;
-      if (ric) ric(load, { timeout: 1200 });
-      else setTimeout(load, 300);
+    // Carrega o player no primeiro sinal de que a pessoa está usando a página
+    // (rolar, tocar, mexer o mouse ou teclar) ou, no máximo, 8 s depois de abrir.
+    // Assim o player (≈1 MB de script) não trava o celular enquanto a primeira tela aparece.
+    const eventos = ["scroll", "touchstart", "pointerdown", "mousemove", "keydown"];
+    let feito = false;
+    const go = () => {
+      if (feito) return;
+      feito = true;
+      eventos.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(timer);
+      load();
     };
-    if (document.readyState === "complete") start();
-    else {
-      window.addEventListener("load", start, { once: true });
-      return () => window.removeEventListener("load", start);
-    }
+    eventos.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+    const timer = window.setTimeout(go, 8000);
+    return () => {
+      eventos.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(timer);
+    };
   }, [mediaId]);
 
   const a = parseFloat(aspect);
