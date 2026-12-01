@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import WistiaEmbed from "@/components/WistiaEmbed";
 import { Shield, Award, Clock, Users } from "lucide-react";
 import { useState, useEffect, memo } from "react";
 import productMockup from "@/assets/pergolados/mockup-carpinteiro-1000.webp";
@@ -139,13 +138,6 @@ const HeroSection = () => {
           
           </div>
 
-          {/* VSL Video Section */}
-          <div className="mt-8 md:mt-12 max-w-xs md:max-w-sm mx-auto">
-            <div className="rounded-2xl overflow-hidden border-2 border-expandix-yellow/30 shadow-2xl">
-              <WistiaEmbed mediaId="ebtp6yg9ck" aspect="0.5625" />
-            </div>
-          </div>
-
           {/* Enhanced CTA Button - no bounce animation for performance */}
           <div className="mt-8 md:mt-12">
             <div className="relative group">
@@ -162,8 +154,8 @@ const HeroSection = () => {
               }
             }}>
                 <span className="flex items-center gap-3">
-                  <span className="hidden md:inline">📖 ACESSAR PROJETOS</span>
-                  <span className="md:hidden">OBTER ACESSO VITALÍCIO</span>
+                  <span className="hidden md:inline">📖 ACESSAR PROJETOS AGORA</span>
+                  <span className="md:hidden">ACESSAR PROJETOS AGORA</span>
                 </span>
               </Button>
             </div>

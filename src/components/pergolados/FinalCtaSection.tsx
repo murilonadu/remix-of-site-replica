@@ -82,7 +82,7 @@ const FinalCtaSection = () => {
                         <div className="absolute inset-0 bg-gradient-to-r from-gray-500 to-gray-600 rounded-xl lg:rounded-2xl blur-sm opacity-20"></div>
                         <div className="relative bg-expandix-dark/80 rounded-xl lg:rounded-2xl p-3 lg:p-4 border border-gray-500/40">
                           <div className="text-3xl lg:text-4xl font-bold hover-scale bg-gradient-to-r from-gray-300 to-gray-400 bg-clip-text text-primary">R$ 10,00</div>
-                          <p className="text-xs lg:text-sm mt-1 text-gray-300 font-semibold">Pagamento único</p>
+                          <p className="text-xs lg:text-sm mt-1 text-gray-300 font-semibold">Sem mensalidade</p>
                         </div>
                       </div>
                     </div>
@@ -97,6 +97,10 @@ const FinalCtaSection = () => {
                         <div className="flex items-center gap-2">
                           <span>✓</span>
                           <span className="font-medium">Garantia de 7 dias</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span>✓</span>
+                          <span className="font-medium">Acesso imediato pelo WhatsApp</span>
                         </div>
                         <div className="flex items-center gap-2 text-gray-500">
                           <span className="text-red-400">✗</span>
@@ -180,7 +184,7 @@ const FinalCtaSection = () => {
                         <div className="absolute inset-0 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl lg:rounded-2xl blur-sm opacity-40"></div>
                         <div className="relative bg-expandix-dark/80 rounded-xl lg:rounded-2xl p-3 lg:p-4 border border-yellow-500/60">
                           <div className="text-3xl lg:text-4xl font-bold hover-scale bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">R$ 29,90</div>
-                          <p className="text-xs lg:text-sm mt-1 text-gray-200 font-semibold">Pagamento único</p>
+                          <p className="text-xs lg:text-sm mt-1 text-gray-200 font-semibold">Sem mensalidade</p>
                         </div>
                       </div>
                     </div>
@@ -195,6 +199,10 @@ const FinalCtaSection = () => {
                         <div className="flex items-center gap-2">
                           <span>✓</span>
                           <span className="font-medium">Garantia de 7 dias</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span>✓</span>
+                          <span className="font-medium">Acesso imediato pelo WhatsApp</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span>✓</span>

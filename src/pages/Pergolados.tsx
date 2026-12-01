@@ -8,7 +8,6 @@ const BonusSection = lazy(() => import("@/components/pergolados/BonusSection"));
 const ContentSection = lazy(() => import("@/components/pergolados/ContentSection"));
 const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
 const AboutSection = lazy(() => import("@/components/pergolados/AboutSection"));
-const GuaranteeSection = lazy(() => import("@/components/GuaranteeSection"));
 const FinalCtaSection = lazy(() => import("@/components/pergolados/FinalCtaSection"));
 const FaqSection = lazy(() => import("@/components/pergolados/FaqSection"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -76,12 +75,6 @@ const Pergolados = () => {
         <Suspense fallback={<SectionLoader />}>
           <ScrollAnimationWrapper delay={0.1}>
             <AboutSection />
-          </ScrollAnimationWrapper>
-        </Suspense>
-        
-        <Suspense fallback={<SectionLoader />}>
-          <ScrollAnimationWrapper delay={0.1}>
-            <GuaranteeSection />
           </ScrollAnimationWrapper>
         </Suspense>
         

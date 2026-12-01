@@ -27,13 +27,12 @@ const ContentSection = memo(() => {
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-3 mb-2">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-poppins bg-gradient-title-primary bg-clip-text text-transparent animate-fade-in hover:scale-105 transition-all duration-500 cursor-default pb-6 md:pb-8">
-              📘 O que você receberá:
+              📘 Cada projeto vem assim:
             </h2>
 
             <div className="mt-8 text-left">
               <div className="text-center">
-                <span className="inline-block bg-[#5A3416] text-white text-[11px] md:text-xs font-bold tracking-wide px-3 py-1 rounded-full">CADA PROJETO VEM ASSIM</span>
-                <p className="mt-3 text-lg md:text-xl font-bold font-poppins text-[#5A3416] leading-snug">É só abrir, comprar <span className="text-[#E07A1F]">o material</span> e montar</p>
+                <p className="text-lg md:text-xl font-bold font-poppins text-[#5A3416] leading-snug">É só abrir, comprar <span className="text-[#E07A1F]">o material</span> e montar</p>
               </div>
               <div className="mt-7 max-w-xl mx-auto">
                 <ol className="relative ml-4 border-l-2 border-dashed border-[#D9AE7E]">
