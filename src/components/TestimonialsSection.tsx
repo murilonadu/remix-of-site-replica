@@ -12,10 +12,6 @@ const TestimonialsSection = () => {
     {
       src: "/prova2.jpg",
       alt: "Feedback cliente Rogério Marceneiro no WhatsApp"
-    },
-    {
-      src: "/prova3.jpg",
-      alt: "Feedback cliente Marcos Estruturas no WhatsApp"
     }
   ];
 
@@ -65,19 +61,17 @@ const TestimonialsSection = () => {
             </h2>
           </div>
 
-          {/* Grid em 2 colunas no mobile (compacto) e 3 colunas no desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 items-start max-w-4xl mx-auto">
+          {/* 2 prints lado a lado em tamanho médio equilibrado */}
+          <div className="grid grid-cols-2 gap-3 md:gap-5 max-w-[440px] md:max-w-[520px] mx-auto items-stretch">
             {whatsappPrints.map((item, index) => (
               <div
                 key={index}
-                className={`w-full rounded-xl overflow-hidden border-2 border-orange-500/30 shadow-lg bg-card transition-transform duration-300 hover:scale-[1.02] ${
-                  index === 2 ? "col-span-2 w-1/2 mx-auto md:col-span-1 md:w-full" : ""
-                }`}
+                className="w-full rounded-xl overflow-hidden border-2 border-orange-500/30 shadow-lg bg-card transition-transform duration-300 hover:scale-[1.02]"
               >
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-auto block"
+                  className="w-full h-full object-cover block"
                   loading="lazy"
                   decoding="async"
                 />
