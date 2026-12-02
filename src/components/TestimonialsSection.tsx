@@ -28,7 +28,7 @@ const TestimonialsSection = () => {
   };
 
   return (
-    <section className="pt-8 pb-16 md:pt-12 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/20 dark:to-amber-950/20">
+    <section className="pt-8 pb-20 md:pt-12 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/20 dark:to-amber-950/20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
           {/* Imagem do marceneiro + Botão original animado no topo */}
@@ -49,20 +49,20 @@ const TestimonialsSection = () => {
                 onClick={scrollToOffers}
               >
                 <span className="flex items-center gap-3">
-                  <span>QUERO OS 4 BÔNUS GRÁTIS</span>
+                  <span>GARANTIR OS BÔNUS GRÁTIS</span>
                 </span>
               </button>
             </div>
           </div>
 
-          <div className="text-center space-y-3 mb-8">
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold font-poppins bg-gradient-title-accent bg-clip-text text-transparent">
-              💬 Quem usa na obra não larga mais:
+          <div className="text-center space-y-4 mb-8">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-poppins bg-gradient-title-accent bg-clip-text text-transparent animate-fade-in hover:scale-105 transition-all duration-500 cursor-default">
+              💬 Depoimentos de quem já usa nossos projetos:
             </h2>
           </div>
 
-          {/* 2 prints lado a lado em tamanho médio equilibrado */}
-          <div className="grid grid-cols-2 gap-3 md:gap-5 max-w-[440px] md:max-w-[520px] mx-auto items-stretch">
+          {/* 2 prints um em cima do outro em tamanho médio legível */}
+          <div className="flex flex-col gap-5 max-w-[275px] md:max-w-[310px] mx-auto">
             {whatsappPrints.map((item, index) => (
               <div
                 key={index}
@@ -71,7 +71,7 @@ const TestimonialsSection = () => {
                 <img
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover block"
+                  className="w-full h-auto block"
                   loading="lazy"
                   decoding="async"
                 />
@@ -79,13 +79,11 @@ const TestimonialsSection = () => {
             ))}
           </div>
 
-          <div className="mt-10 text-center space-y-8">
-            <div className="inline-flex items-center gap-4 bg-calm-green/10 rounded-full px-6 py-3 md:px-8 md:py-4 border border-calm-green/20">
+          <div className="mt-12 text-center space-y-8">
+            <div className="inline-flex items-center gap-4 bg-calm-green/10 rounded-full px-8 py-4 border border-calm-green/20">
               <span className="text-2xl">🌟</span>
               <div className="text-left">
-                <p className="text-sm md:text-base font-semibold text-foreground">
-                  Mais de 645 clientes já pararam de perder tempo criando do zero
-                </p>
+                <p className="font-semibold text-foreground">Mais de 645 clientes já pararam de perder tempo criando do zero</p>
               </div>
             </div>
 
