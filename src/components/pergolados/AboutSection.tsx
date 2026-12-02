@@ -19,7 +19,7 @@ const AboutSection = () => {
           <div className="flex items-end justify-center gap-2 animate-fade-in">
             <img src={carpinteiroLado} srcSet={`${carpinteiroLadoSm} 180w, ${carpinteiroLado} 363w`} sizes="(min-width: 768px) 80px, 60px" alt="Carpinteiro de braços cruzados" width={363} height={491} className="flex-none w-[60px] md:w-[80px] h-auto" loading="lazy" decoding="async" />
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold font-poppins bg-gradient-title-primary bg-clip-text text-transparent text-left pb-1">
-               Pack do Carpinteiro Rico é para você se:
+               Isso é pra você que:
             </h2>
           </div>
 
@@ -28,25 +28,25 @@ const AboutSection = () => {
               <div className="w-7 h-7 bg-gradient-to-r from-expandix-green to-expandix-yellow rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-expandix-dark text-xs font-bold">🧠</span>
               </div>
-              <p className="text-sm text-foreground leading-relaxed font-medium">Cansou de <strong>cobrar no chute</strong> e descobrir no fim da obra que trabalhou de graça</p>
+              <p className="text-sm text-foreground leading-relaxed font-medium">Cansou de <strong>cobrar no chute</strong> e descobrir no fim da obra que trabalhou de graça;</p>
             </div>
             <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-gradient-to-r from-expandix-green/10 to-expandix-yellow/5 border border-expandix-green/20 hover:scale-[1.02] transition-all duration-300">
               <div className="w-7 h-7 bg-gradient-to-r from-expandix-green to-expandix-yellow rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-expandix-dark text-xs font-bold">💭</span>
               </div>
-              <p className="text-sm text-foreground leading-relaxed font-medium">Perde serviço porque o cliente <strong>não consegue imaginar o pergolado</strong> e some com o famoso "vou pensar"</p>
+              <p className="text-sm text-foreground leading-relaxed font-medium">Perde <strong>orçamento de R$ 8.000</strong> porque o cliente <strong>não consegue imaginar o pergolado</strong> e some com o "vou pensar";</p>
             </div>
             <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-gradient-to-r from-expandix-green/10 to-expandix-yellow/5 border border-expandix-green/20 hover:scale-[1.02] transition-all duration-300">
               <div className="w-7 h-7 bg-gradient-to-r from-expandix-green to-expandix-yellow rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-expandix-dark text-xs font-bold">⚡</span>
               </div>
-              <p className="text-sm text-foreground leading-relaxed font-medium">Não aguenta mais <strong>voltar na obra pra consertar goteira</strong> sem receber um centavo a mais</p>
+              <p className="text-sm text-foreground leading-relaxed font-medium">Não aguenta mais <strong>voltar na obra pra arrumar goteira</strong> sem receber 1 centavo a mais;</p>
             </div>
             <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-gradient-to-r from-expandix-green/10 to-expandix-yellow/5 border border-expandix-green/20 hover:scale-[1.02] transition-all duration-300">
               <div className="w-7 h-7 bg-gradient-to-r from-expandix-green to-expandix-yellow rounded-lg flex items-center justify-center flex-shrink-0">
                 <span className="text-expandix-dark text-xs font-bold">🌱</span>
               </div>
-              <p className="text-sm text-foreground leading-relaxed font-medium">Já pagou <strong>do próprio bolso</strong> a viga que sobrou, o caibro que faltou e o parafuso que ficou na loja</p>
+              <p className="text-sm text-foreground leading-relaxed font-medium">Já pagou <strong>do próprio bolso</strong> a viga que sobrou, o caibro que faltou e o parafuso que ficou na loja.</p>
             </div>
           </div>
 

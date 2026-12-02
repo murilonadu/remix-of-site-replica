@@ -96,20 +96,18 @@ const FinalCtaSection = () => {
                         </div>
                         <div className="flex items-center gap-2">
                           <span>✓</span>
-                          <span className="font-medium">Garantia de 7 dias</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span>✓</span>
                           <span className="font-medium">Acesso imediato pelo WhatsApp</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-500">
-                          <span className="text-red-400">✗</span>
-                          <span className="line-through">+200 projetos do Premium</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-500">
-                          <span className="text-red-400">✗</span>
-                          <span className="line-through">4 bônus do Premium</span>
-                        </div>
+                        {[
+                          "Sem os 200 projetos de Área Gourmet, Piscina e Garagem",
+                          "Sem o Guia Anti-Goteira e Madeira Empenada",
+                          "Sem o Contrato Antifraude contra caloteiro",
+                        ].map((t) => (
+                          <div key={t} className="flex items-start gap-2 text-left text-gray-500">
+                            <span className="flex-none font-bold text-gray-500">✕</span>
+                            <span className="line-through decoration-gray-500">{t}</span>
+                          </div>
+                        ))}
                       </div>
 
                     </div>
@@ -127,6 +125,14 @@ const FinalCtaSection = () => {
                     </div>
                   </div>
                 </div>
+
+                {/* Empurrãozinho pro Premium */}
+                <div className="relative mt-4 mx-auto max-w-sm text-center">
+                  <div className="rounded-xl border border-yellow-500/50 bg-yellow-500/10 px-4 py-2.5">
+                    <p className="text-[13px] lg:text-sm text-slate-100 leading-snug"><b className="text-yellow-400">89% dos carpinteiros</b> que buscam agilidade no serviço escolhem o <b className="text-yellow-400">plano Premium</b> abaixo.</p>
+                  </div>
+                  <div className="mt-1 text-yellow-400 text-2xl leading-none animate-bounce" aria-hidden="true">⬇</div>
+                </div>
               </div>
 
 
@@ -134,7 +140,7 @@ const FinalCtaSection = () => {
               <div className="relative group animate-scale-in animation-delay-700 w-full max-w-xl">
                 {/* MAIS ESCOLHIDO Badge */}
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-20">
-
+                  <span className="inline-block whitespace-nowrap bg-gradient-to-r from-red-600 to-orange-500 text-white font-extrabold text-sm lg:text-base tracking-wide px-5 py-1.5 rounded-full shadow-lg shadow-red-600/40 border-2 border-yellow-300">🔥 MAIS VENDIDO</span>
                 </div>
 
                 {/* Glowing background effect - More prominent */}
@@ -192,22 +198,16 @@ const FinalCtaSection = () => {
                     <div className="space-y-3 text-xs lg:text-sm flex-grow">
                       {/* Base features - Same as basic */}
                       <div className="space-y-1 text-white">
-                        <div className="flex items-start gap-2 text-left">
-                          <span>✓</span>
-                          <span className="font-medium">Os 100 projetos do Básico <b className="text-yellow-300">+ 200 projetos a mais</b> (300 no total)</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span>✓</span>
-                          <span className="font-medium">Garantia de 7 dias</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span>✓</span>
-                          <span className="font-medium">Acesso imediato pelo WhatsApp</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span>✓</span>
-                          <span className="font-medium">Acesso vitalício</span>
-                        </div>
+                        {[
+                          <><b className="text-yellow-300">TODOS</b> os +300 Projetos Prontos</>,
+                          <>Separados em 6 Ambientes (Lateral, Varanda, Piscina, Jardim, Quintal e Garagem)</>,
+                          <>Acesso Imediato no WhatsApp + Vitalício</>,
+                        ].map((t, i) => (
+                          <div key={i} className="flex items-start gap-2 text-left">
+                            <span>✓</span>
+                            <span className="font-medium">{t}</span>
+                          </div>
+                        ))}
                       </div>
 
                       {/* Divider */}
@@ -221,11 +221,11 @@ const FinalCtaSection = () => {
                       {/* Exclusive Bonuses Section */}
                       <div className="space-y-2">
                         {[
-                          ["50 Acabamentos de Alto Padrão", "R$ 37,00"],
-                          ["Como Evitar Goteira, Madeira Empenada e Podre", "R$ 29,00"],
-                          ["Contrato Antifraude para Evitar Calote de Cliente", "R$ 27,00"],
-                          ["Suporte VIP via WhatsApp para Tirar Suas Dúvidas", "R$ 47,00"],
-                        ].map(([nome, valor]) => (
+                          ["50 Acabamentos de Alto Padrão", "Pra cobrar até 40% mais caro", "R$ 37,00"],
+                          ["Guia Anti-Goteira e Madeira Empenada", "Zero prejuízo", "R$ 29,00"],
+                          ["Contrato Antifraude Blindado", "Nunca mais tome calote de cliente", "R$ 27,00"],
+                          ["Planilha de Orçamento Pronta", "Pra controlar seus gastos", "R$ 47,00"],
+                        ].map(([nome, sub, valor]) => (
                           <div key={nome} className="rounded-lg bg-gradient-to-br from-yellow-500/15 to-orange-500/15 border border-yellow-500/30 shadow-md">
                             <div className="p-2.5 flex items-center gap-2.5">
                               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-500/40 to-orange-500/40 flex items-center justify-center flex-shrink-0 border border-yellow-500/30">
@@ -233,6 +233,7 @@ const FinalCtaSection = () => {
                               </div>
                               <p className="flex-1 text-left text-xs font-semibold leading-tight text-yellow-100">
                                 {nome} <span className="whitespace-nowrap line-through ml-1 text-red-400">{valor}</span>
+                                <span className="block mt-0.5 font-normal text-yellow-200/80">({sub})</span>
                               </p>
                             </div>
                           </div>
@@ -286,8 +287,7 @@ const FinalCtaSection = () => {
                   <span className="text-2xl">⏰</span>
                 </div>
                 <div className="text-left">
-                  <p className="text-sm text-slate-50">O pacote ainda está sendo atualizado.
-Quando finalizar a próxima atualização, o preço sobe.</p>
+                  <p className="text-sm text-slate-50"><b className="text-yellow-300">AVISO:</b> Esse valor promocional de R$ 29,90 é apenas para este lote de acesso. Assim que batermos a meta de novos membros da semana, o pacote volta pro preço normal de R$ 137,00.</p>
                 </div>
               </div>
             </div>

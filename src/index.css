@@ -206,3 +206,15 @@ All colors MUST be HSL.
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-fade-up { animation: none; }
 }
+
+/* Celular: a página só rola na vertical, nunca de lado */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+body {
+  overscroll-behavior-x: none;
+}
+#root {
+  overflow-x: clip;
+}

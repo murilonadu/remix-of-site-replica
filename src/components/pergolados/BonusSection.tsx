@@ -1,18 +1,11 @@
 import { memo, useRef, useEffect, useState, useMemo } from "react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import f1 from "@/assets/pergolados/ficha-01-frente.webp";
-import v1 from "@/assets/pergolados/ficha-01-verso.webp";
-import f2 from "@/assets/pergolados/ficha-02-frente.webp";
-import v2 from "@/assets/pergolados/ficha-02-verso.webp";
-import f3 from "@/assets/pergolados/ficha-03-frente.webp";
-import v3 from "@/assets/pergolados/ficha-03-verso.webp";
-import f4 from "@/assets/pergolados/ficha-04-frente.webp";
-import v4 from "@/assets/pergolados/ficha-04-verso.webp";
-import f5 from "@/assets/pergolados/ficha-05-frente.webp";
-import v5 from "@/assets/pergolados/ficha-05-verso.webp";
-import f6 from "@/assets/pergolados/ficha-06-frente.webp";
-import v6 from "@/assets/pergolados/ficha-06-verso.webp";
+import p1 from "@/assets/pergolados/ficha-tecnica-01.webp";
+import p2 from "@/assets/pergolados/ficha-tecnica-02.webp";
+import p3 from "@/assets/pergolados/ficha-tecnica-03.webp";
+import p4 from "@/assets/pergolados/ficha-tecnica-04.webp";
+import p5 from "@/assets/pergolados/ficha-tecnica-05.webp";
 
 const PROJECT_IMAGE_WIDTH = 1000;
 const PROJECT_IMAGE_HEIGHT = 1414;
@@ -58,18 +51,11 @@ const BonusSection = memo(() => {
   }, [autoplayPlugin]);
 
   const projects = [
-    { image: f1, alt: "Projeto 01: pergolado encostado com policarbonato, frente" },
-    { image: v1, alt: "Projeto 01: prancha técnica com planta, cotas e detalhes" },
-    { image: f2, alt: "Projeto 02: pergolado independente vazado, frente" },
-    { image: v2, alt: "Projeto 02: prancha técnica com planta, cotas e detalhes" },
-    { image: f3, alt: "Projeto 03: pergolado com telha termoacústica para área gourmet" },
-    { image: v3, alt: "Projeto 03: prancha técnica com planta, cotas e detalhes" },
-    { image: f4, alt: "Projeto 04: cobertura de garagem com policarbonato" },
-    { image: v4, alt: "Projeto 04: prancha técnica com planta, cotas e detalhes" },
-    { image: f5, alt: "Projeto 05: pergolado vazado para beira de piscina" },
-    { image: v5, alt: "Projeto 05: prancha técnica com planta, cotas e detalhes" },
-    { image: f6, alt: "Projeto 06: pergolado encostado com policarbonato para quintal" },
-    { image: v6, alt: "Projeto 06: prancha técnica com planta, cotas e detalhes" },
+    { image: p1, alt: "Projeto 01: pergolado moderno com cobertura em policarbonato, ficha técnica" },
+    { image: p2, alt: "Projeto 02: pergolado autoportante de jardim com brises e forro de bambu, ficha técnica" },
+    { image: p3, alt: "Projeto 03: pergolado suspenso em balanço para garagem, ficha técnica" },
+    { image: p4, alt: "Projeto 04: pergolado de canto em L para área gourmet e churrasqueira, ficha técnica" },
+    { image: p5, alt: "Projeto 05: pergolado de madeira para deck e piscina, ficha técnica" },
   ];
 
   return (
@@ -78,7 +64,7 @@ const BonusSection = memo(() => {
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-poppins bg-gradient-title-glow bg-clip-text text-transparent animate-fade-in hover:scale-105 transition-all duration-500 cursor-default">
-              Um pouco dos nossos projetos na prática 👇🏻
+              VEJA COMO OS PROJETOS VÊM MASTIGADOS PRA VOCÊ 👇🏻
             </h2>
           </div>
 

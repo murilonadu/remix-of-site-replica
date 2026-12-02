@@ -81,11 +81,11 @@ const HeroSection = () => {
       </div>
 
       {/* Main content */}
-      <div className="container mx-auto px-4 py-10 md:py-20 relative z-10">
-        <div className="text-center space-y-8">
+      <div className="container mx-auto px-4 pt-6 pb-12 md:py-20 relative z-10">
+        <div className="text-center space-y-7 md:space-y-10">
           {/* Top stats/metrics */}
 
-          <div className="flex items-center justify-center gap-0 mt-8 hero-fade-up">
+          <div className="flex items-center justify-center gap-0 mt-2 md:mt-8 hero-fade-up">
           
             <div className="flex -space-x-3">
               {[avatarAndre, avatarCarlos, avatarFelipe].map((src, i) =>
@@ -109,21 +109,21 @@ const HeroSection = () => {
           {/* Brand Name with animation */}
           <div className="mb-6 md:mb-8 animate-fade-in">
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold animate-scale-in text-center">
-              <span className="bg-gradient-to-r from-expandix-yellow to-expandix-green bg-clip-text text-transparent text-justify">+300 Pergolados de Madeira com Lista de Material para Evitar Goteira e Retrabalho</span>{" "}
+              <span className="bg-gradient-to-r from-expandix-yellow to-expandix-green bg-clip-text text-transparent text-justify">300 Pergolados de Madeira para Entregar Rápido, Cobrar Mais Caro e Vencer a Concorrência</span>{" "}
               <span className="text-expandix-yellow drop-shadow-[0_0_15px_rgba(234,179,8,0.5)]">​ </span>
             </h1>
             <div className="w-40 h-1 bg-gradient-to-r from-expandix-yellow to-expandix-green mx-auto mt-4 rounded-full animate-slide-in-right"></div>
           </div>
 
-          {/* Main headline - no animations */}
-          <div className="max-w-5xl mx-auto space-y-6 md:space-y-8">
-            <div className="bg-expandix-dark/20 backdrop-blur-md rounded-2xl md:rounded-3xl p-4 md:p-8 border border-expandix-yellow/30 shadow-2xl">
-              <h2 className="text-base md:text-lg lg:text-xl leading-relaxed text-slate-50">Projetos para área gourmet, garagem, varanda, piscina e + 4 BÔNUS GRÁTIS</h2>
+          {/* Subheadline */}
+          <div className="max-w-5xl mx-auto">
+            <div className="bg-expandix-dark/20 backdrop-blur-md rounded-2xl md:rounded-3xl p-3.5 md:p-8 border border-expandix-yellow/30 shadow-2xl">
+              <h2 className="text-[15px] md:text-lg lg:text-xl leading-relaxed text-slate-50">Tudo organizado por ambiente, com medidas, cortes e lista de material pronta. Feito pra quem quer agilidade na obra e lucro limpo no bolso.</h2>
             </div>
           </div>
 
           {/* Product Mockup */}
-          <div className="mt-8 md:mt-12 flex justify-center">
+          <div className="mt-2 md:mt-8 flex justify-center">
             <img
             src={productMockup}
             srcSet={`${productMockupSm} 640w, ${productMockup} 1000w`}
@@ -131,7 +131,7 @@ const HeroSection = () => {
             alt="Pack do Carpinteiro Rico"
             width={HERO_IMAGE_WIDTH}
             height={HERO_IMAGE_HEIGHT}
-            className="w-80 md:w-[420px] lg:w-[500px] h-auto drop-shadow-2xl"
+            className="w-[350px] max-w-full md:w-[460px] lg:w-[500px] h-auto drop-shadow-2xl"
             loading="eager"
             fetchPriority="high"
             decoding="async" />
@@ -139,7 +139,7 @@ const HeroSection = () => {
           </div>
 
           {/* Enhanced CTA Button - no bounce animation for performance */}
-          <div className="mt-8 md:mt-12">
+          <div className="mt-5 md:mt-10">
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
               <Button size="lg" className="relative bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-500 text-white font-bold text-lg md:text-xl py-6 md:py-8 rounded-2xl shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-105 border-2 border-green-400/50 px-4 md:px-[25px] animate-bounce" onClick={() => {
@@ -164,6 +164,7 @@ const HeroSection = () => {
               Compra 100% segura e protegida
             </p>
           </div>
+
         </div>
       </div>
 

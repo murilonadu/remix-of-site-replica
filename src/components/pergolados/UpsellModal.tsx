@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import marcenieiroUpsell from "@/assets/marceneiro-upsell.png";
+import upsellPremium from "@/assets/pergolados/upsell-premium-17.webp";
 
 interface UpsellModalProps {
   isOpen: boolean;
@@ -58,75 +58,8 @@ const UpsellModal = ({
             {/* Main offer text */}
             <p className="text-center text-sm text-gray-700">Leve o meu melhor pacote por apenas:</p>
 
-            {/* Bonus highlight */}
-            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-500 p-[2px]">
-              <div className="relative bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 rounded-lg p-3">
-                {/* Header do pacote */}
-                <div className="text-center mb-3">
-                  <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">
-                    👑 PACOTE PREMIUM
-                  </div>
-                  
-                  {/* Destaque de preço */}
-                  <div className="mt-2 bg-gradient-to-b from-[#2d4a3e] to-[#1a3028] rounded-lg py-3 px-4">
-                    <div className="flex flex-col items-center gap-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-white/70">de</span>
-                        <span className="text-lg text-white/80 line-through">R$ 29,90</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-amber-400">por apenas</span>
-                        <span className="text-2xl font-black text-amber-400">R$ 17,00</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Itens inclusos */}
-                <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center gap-2 bg-white/80 rounded-md px-2 py-1.5 border border-orange-200">
-                    <span>📐</span>
-                    <span className="text-gray-700 flex-1 font-medium">300 Pergolados + Lista de Material</span>
-                  </div>
-                  
-                  <div className="text-center">
-                    <span className="inline-block bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                      🎁 + 4 Bônus Exclusivos
-                    </span>
-                  </div>
-                  
-                  <div className="bg-green-50 rounded-lg p-1.5 space-y-1 border border-green-200/50">
-                    <div className="flex items-center gap-2 bg-white/90 rounded-md px-2 py-1">
-                      <span>🎁</span>
-                      <span className="text-gray-700 flex-1">50 Acabamentos de Alto Padrão</span>
-                      <span className="text-green-500 line-through text-[10px]">R$ 37</span>
-                    </div>
-                    <div className="flex items-center gap-2 bg-white/90 rounded-md px-2 py-1">
-                      <span>🎁</span>
-                      <span className="text-gray-700 flex-1">Evitar Goteira e Madeira Podre</span>
-                      <span className="text-green-500 line-through text-[10px]">R$ 29</span>
-                    </div>
-                    <div className="flex items-center gap-2 bg-white/90 rounded-md px-2 py-1">
-                      <span>⭐</span>
-                      <span className="text-gray-700 flex-1">Contrato Antifraude</span>
-                      <span className="text-green-500 line-through text-[10px]">R$ 27</span>
-                    </div>
-                    <div className="flex items-center gap-2 bg-white/90 rounded-md px-2 py-1">
-                      <span>📏</span>
-                      <span className="text-gray-700 flex-1">Suporte VIP WhatsApp</span>
-                      <span className="text-green-500 line-through text-[10px]">R$ 27</span>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Total */}
-                <div className="mt-2 pt-1.5 border-t border-orange-300/50 text-center">
-                  <p className="text-xs text-gray-500">
-                    Economia de <span className="text-green-600 font-bold">R$ 120</span>
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* Mockup do Premium com preço e bônus */}
+            <img src={upsellPremium} alt="Pacote Premium: de R$ 29,90 por R$ 17 + 4 bônus grátis" width={531} height={684} className="w-[86%] mx-auto h-auto" decoding="async" />
 
             {/* Persuasion text */}
             <div className="text-center bg-orange-50 rounded-xl p-3 border border-orange-200">
