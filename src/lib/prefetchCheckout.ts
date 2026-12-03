@@ -1,62 +1,41 @@
 /**
- * Pré-carrega os checkouts da GG em segundo plano quando o visitante chega perto
- * da seção de planos (#ofertas). Assim, no clique, o checkout abre mais rápido.
- * Não muda nada no visual e não dispara nenhum evento de pixel (só baixa o HTML).
+ * Deixa a conexão com o checkout da GG aberta quando o visitante chega perto dos
+ * planos (#ofertas) e quando o pop-up abre. Assim, no clique, o checkout começa a
+ * carregar sem esperar DNS/conexão. Leve: não baixa a página do checkout nem
+ * dispara nenhum evento de pixel. Não muda nada no visual.
  */
-const CHECKOUTS = [
-  "https://ggcheckout.app/checkout/v5/1TMlLGIlBL86oXifTspo", // Premium R$ 29,90
-  "https://ggcheckout.app/checkout/v5/tKt9vSrCBlVBoTUOW44e", // Básico R$ 10
-];
+const GG = "https://ggcheckout.app";
 
-const prefetched = new Set<string>();
-
-/** Pré-carrega um checkout específico (ex.: o de R$ 17 quando o pop-up abre). */
-export function prefetchCheckout(href: string) {
+function warmConnection() {
   if (typeof document === "undefined") return;
-  // Mesmo endereço que o botão vai abrir (com as UTMs), senão o navegador não reaproveita
-  const qs = window.location.search;
-  href = qs ? `${href}${href.includes("?") ? "&" : "?"}${qs.substring(1)}` : href;
-  if (prefetched.has(href)) return;
-  prefetched.add(href);
-  const link = document.createElement("link");
-  link.rel = "prefetch";
-  link.href = href;
-  link.as = "document";
-  document.head.appendChild(link);
+  // Adiciona de novo a cada chamada: o navegador fecha conexões paradas depois de alguns segundos
+  [false, true].forEach((cors) => {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = GG;
+    if (cors) link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+  });
 }
 
-let done = false;
-
-function prefetchAll() {
-  if (done) return;
-  done = true;
-  CHECKOUTS.forEach(prefetchCheckout);
+/** Chamado quando o pop-up abre (o clique pro checkout está a 1 toque). */
+export function prefetchCheckout(_href?: string) {
+  warmConnection();
 }
 
 export function installCheckoutPrefetch() {
-  if (typeof window === "undefined") return;
-  // Respeita quem está economizando dados
-  const conn = (navigator as any).connection;
-  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
-
+  if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
   const start = () => {
     const target = document.getElementById("ofertas");
-    if (!target || !("IntersectionObserver" in window)) {
-      setTimeout(prefetchAll, 15000);
-      return;
-    }
+    if (!target) return;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          prefetchAll();
-        }
+        if (entries.some((e) => e.isIntersecting)) warmConnection();
       },
-      { rootMargin: "1200px 0px" }
+      { rootMargin: "300px 0px" }
     );
     io.observe(target);
   };
-
-  if (document.readyState === "complete") setTimeout(start, 1500);
-  else window.addEventListener("load", () => setTimeout(start, 1500), { once: true });
+  if (document.readyState === "complete") setTimeout(start, 1000);
+  else window.addEventListener("load", () => setTimeout(start, 1000), { once: true });
 }
