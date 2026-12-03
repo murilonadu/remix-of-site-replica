@@ -1,4 +1,5 @@
-import { memo } from "react";
+import { memo, useEffect } from "react";
+import { prefetchCheckout } from "@/lib/prefetchCheckout";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import upsellPremium from "@/assets/pergolados/upsell-premium-17.webp";
@@ -23,24 +24,28 @@ const UpsellModal = ({
   onDecline,
   selectedPlan = 'basic'
 }: UpsellModalProps) => {
+  // Pop-up aberto: já deixa o checkout de R$ 17 carregando
+  useEffect(() => {
+    if (isOpen && selectedPlan !== 'premium') prefetchCheckout("https://ggcheckout.app/checkout/v5/wd9P6h8Tff6K2A1F2FFt");
+  }, [isOpen, selectedPlan]);
   const handleAcceptClick = () => {
     if (selectedPlan === 'premium') {
-      redirectWithParams("https://ggcheckout.app/checkout/v2/1TMlLGIlBL86oXifTspo");
+      redirectWithParams("https://ggcheckout.app/checkout/v5/1TMlLGIlBL86oXifTspo");
     } else {
-      redirectWithParams("https://ggcheckout.app/checkout/v2/wd9P6h8Tff6K2A1F2FFt");
+      redirectWithParams("https://ggcheckout.app/checkout/v5/wd9P6h8Tff6K2A1F2FFt");
     }
   };
   const handleDeclineClick = () => {
     if (selectedPlan === 'premium') {
-      redirectWithParams("https://ggcheckout.app/checkout/v2/1TMlLGIlBL86oXifTspo");
+      redirectWithParams("https://ggcheckout.app/checkout/v5/1TMlLGIlBL86oXifTspo");
     } else {
-      redirectWithParams("https://ggcheckout.app/checkout/v2/tKt9vSrCBlVBoTUOW44e");
+      redirectWithParams("https://ggcheckout.app/checkout/v5/tKt9vSrCBlVBoTUOW44e");
     }
   };
 
   // Se for pacote premium, redireciona direto sem modal
   if (selectedPlan === 'premium' && isOpen) {
-    redirectWithParams("https://ggcheckout.app/checkout/v2/1TMlLGIlBL86oXifTspo");
+    redirectWithParams("https://ggcheckout.app/checkout/v5/1TMlLGIlBL86oXifTspo");
     return null;
   }
   return <Dialog open={isOpen} onOpenChange={onClose}>
