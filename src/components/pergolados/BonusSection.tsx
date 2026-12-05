@@ -6,6 +6,9 @@ import p2 from "@/assets/pergolados/ficha-tecnica-02.webp";
 import p3 from "@/assets/pergolados/ficha-tecnica-03.webp";
 import p4 from "@/assets/pergolados/ficha-tecnica-04.webp";
 import p5 from "@/assets/pergolados/ficha-tecnica-05.webp";
+import passoBalanco from "@/assets/pergolados/carrossel-passo-a-passo-balanco.webp";
+import organizacao from "@/assets/pergolados/carrossel-organizacao.webp";
+import passoAPasso from "@/assets/pergolados/carrossel-passo-a-passo.webp";
 
 const PROJECT_IMAGE_WIDTH = 1000;
 const PROJECT_IMAGE_HEIGHT = 1414;
@@ -52,8 +55,11 @@ const BonusSection = memo(() => {
 
   const projects = [
     { image: p1, alt: "Projeto 01: pergolado moderno com cobertura em policarbonato, ficha técnica" },
+    { image: organizacao, alt: "Pack completo organizado por ambiente e por tipo de estrutura, com acesso imediato no Drive" },
     { image: p2, alt: "Projeto 02: pergolado autoportante de jardim com brises e forro de bambu, ficha técnica" },
+    { image: passoAPasso, alt: "Guia prático: passo a passo da construção do pergolado em 6 etapas" },
     { image: p3, alt: "Projeto 03: pergolado suspenso em balanço para garagem, ficha técnica" },
+    { image: passoBalanco, alt: "Guia prático 02: passo a passo do pergolado em balanço com tirantes metálicos" },
     { image: p4, alt: "Projeto 04: pergolado de canto em L para área gourmet e churrasqueira, ficha técnica" },
     { image: p5, alt: "Projeto 05: pergolado de madeira para deck e piscina, ficha técnica" },
   ];
