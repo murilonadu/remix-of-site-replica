@@ -2,6 +2,10 @@ import { useState, memo, lazy, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import hotmartSecure from "@/assets/hotmart-compra-segura.png";
 import packMockupPremium from "@/assets/pergolados/mockup-carpinteiro-640.webp";
+import capaAcabamentos from "@/assets/pergolados/bonus-tablet-acabamentos.webp";
+import capaGoteira from "@/assets/pergolados/bonus-tablet-goteira.webp";
+import capaContrato from "@/assets/pergolados/bonus-tablet-contrato.webp";
+import capaPlanilha from "@/assets/pergolados/bonus-tablet-planilha.webp";
 
 const UpsellModal = lazy(() => import("@/components/pergolados/UpsellModal"));
 
@@ -221,16 +225,14 @@ const FinalCtaSection = () => {
                       {/* Exclusive Bonuses Section */}
                       <div className="space-y-2">
                         {[
-                          ["50 Acabamentos de Alto Padrão", "Pra cobrar até 40% mais caro", "R$ 37,00"],
-                          ["Guia Anti-Goteira e Madeira Empenada", "Zero prejuízo", "R$ 29,00"],
-                          ["Contrato Antifraude Blindado", "Nunca mais tome calote de cliente", "R$ 27,00"],
-                          ["Planilha de Orçamento Pronta", "Pra controlar seus gastos", "R$ 47,00"],
-                        ].map(([nome, sub, valor]) => (
+                          ["50 Acabamentos de Alto Padrão", "Pra cobrar até 40% mais caro", "R$ 37,00", capaAcabamentos],
+                          ["Guia Anti-Goteira e Madeira Empenada", "Zero prejuízo", "R$ 29,00", capaGoteira],
+                          ["Contrato Antifraude Blindado", "Nunca mais tome calote de cliente", "R$ 27,00", capaContrato],
+                          ["Planilha de Orçamento Pronta", "Pra controlar seus gastos", "R$ 47,00", capaPlanilha],
+                        ].map(([nome, sub, valor, capa]) => (
                           <div key={nome} className="rounded-lg bg-gradient-to-br from-yellow-500/15 to-orange-500/15 border border-yellow-500/30 shadow-md">
                             <div className="p-2.5 flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-500/40 to-orange-500/40 flex items-center justify-center flex-shrink-0 border border-yellow-500/30">
-                                <span className="text-base">🎁</span>
-                              </div>
+                              <img src={capa} alt={`Capa do bônus ${nome}`} loading="lazy" decoding="async" className="w-12 h-auto flex-shrink-0 drop-shadow-[0_3px_5px_rgba(0,0,0,0.45)]" />
                               <p className="flex-1 text-left text-xs font-semibold leading-tight text-yellow-100">
                                 {nome} <span className="whitespace-nowrap line-through ml-1 text-red-400">{valor}</span>
                                 <span className="block mt-0.5 font-normal text-yellow-200/80">({sub})</span>
