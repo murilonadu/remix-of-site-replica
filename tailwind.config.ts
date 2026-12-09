@@ -2,11 +2,24 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
+  // Só os arquivos que a página de pergolados usa (CSS final bem menor).
+  // Se criar um componente novo e usar nesta página, coloque o caminho aqui.
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
+    "./index.html",
+    "./src/pages/**/*.{ts,tsx}",
+    "./src/components/pergolados/**/*.{ts,tsx}",
+    "./src/App.tsx",
+    "./src/components/Footer.tsx",
+    "./src/components/PurchaseNotifications.tsx",
+    "./src/components/ScrollAnimationWrapper.tsx",
+    "./src/components/TestimonialsSection.tsx",
+    "./src/components/ui/button.tsx",
+    "./src/components/ui/carousel.tsx",
+    "./src/components/ui/dialog.tsx",
+    "./src/lib/prefetchCheckout.ts",
+    "./src/lib/smoothScroll.ts",
+    "./src/lib/utils.ts",
+    "./src/main.tsx",
   ],
   prefix: "",
   theme: {

@@ -218,3 +218,19 @@ body {
 #root {
   overflow-x: clip;
 }
+
+/* Faixa de Natal */
+@keyframes xmasFall {
+  0% { transform: translateY(-6px); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(52px); opacity: 0; }
+}
+.xmas-flake { animation: xmasFall 3.2s linear infinite; }
+@keyframes xmasSwing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+.xmas-swing { display: inline-block; animation: xmasSwing 1.8s ease-in-out infinite; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake, .xmas-swing { animation: none; }
+}

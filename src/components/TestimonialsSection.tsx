@@ -79,27 +79,6 @@ const TestimonialsSection = () => {
             ))}
           </div>
 
-          <div className="mt-12 text-center space-y-8">
-            <div className="inline-flex items-center gap-4 bg-calm-green/10 rounded-full px-8 py-4 border border-calm-green/20">
-              <span className="text-2xl">🌟</span>
-              <div className="text-left">
-                <p className="font-semibold text-foreground">Mais de 645 clientes já pararam de perder tempo criando do zero</p>
-              </div>
-            </div>
-
-            {/* Botão original animado no final */}
-            <div className="relative group inline-block">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <button
-                className="relative bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-500 text-white font-bold text-lg md:text-xl py-6 md:py-8 px-8 md:px-12 rounded-2xl shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-105 border-2 border-green-400/50 animate-bounce"
-                onClick={scrollToOffers}
-              >
-                <span className="flex items-center gap-3">
-                  <span>ACESSAR AGORA!</span>
-                </span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>

@@ -1,14 +1,18 @@
 import { memo, useRef, useEffect, useState, useMemo } from "react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import p1 from "@/assets/pergolados/ficha-tecnica-01.webp";
-import p2 from "@/assets/pergolados/ficha-tecnica-02.webp";
-import p3 from "@/assets/pergolados/ficha-tecnica-03.webp";
-import p4 from "@/assets/pergolados/ficha-tecnica-04.webp";
-import p5 from "@/assets/pergolados/ficha-tecnica-05.webp";
-import passoBalanco from "@/assets/pergolados/carrossel-passo-a-passo-balanco.webp";
-import organizacao from "@/assets/pergolados/carrossel-organizacao.webp";
-import passoAPasso from "@/assets/pergolados/carrossel-passo-a-passo.webp";
+import f72 from "@/assets/pergolados/ficha-72-frente.webp";
+import f72s from "@/assets/pergolados/ficha-72-frente-700.webp";
+import f72v from "@/assets/pergolados/ficha-72-verso.webp";
+import f72vs from "@/assets/pergolados/ficha-72-verso-700.webp";
+import f99 from "@/assets/pergolados/ficha-99-frente.webp";
+import f99s from "@/assets/pergolados/ficha-99-frente-700.webp";
+import f99v from "@/assets/pergolados/ficha-99-verso.webp";
+import f99vs from "@/assets/pergolados/ficha-99-verso-700.webp";
+import f103 from "@/assets/pergolados/ficha-103-frente.webp";
+import f103s from "@/assets/pergolados/ficha-103-frente-700.webp";
+import f103v from "@/assets/pergolados/ficha-103-verso.webp";
+import f103vs from "@/assets/pergolados/ficha-103-verso-700.webp";
 
 const PROJECT_IMAGE_WIDTH = 1000;
 const PROJECT_IMAGE_HEIGHT = 1414;
@@ -54,14 +58,12 @@ const BonusSection = memo(() => {
   }, [autoplayPlugin]);
 
   const projects = [
-    { image: p1, alt: "Projeto 01: pergolado moderno com cobertura em policarbonato, ficha técnica" },
-    { image: organizacao, alt: "Pack completo organizado por ambiente e por tipo de estrutura, com acesso imediato no Drive" },
-    { image: p2, alt: "Projeto 02: pergolado autoportante de jardim com brises e forro de bambu, ficha técnica" },
-    { image: passoAPasso, alt: "Guia prático: passo a passo da construção do pergolado em 6 etapas" },
-    { image: p3, alt: "Projeto 03: pergolado suspenso em balanço para garagem, ficha técnica" },
-    { image: passoBalanco, alt: "Guia prático 02: passo a passo do pergolado em balanço com tirantes metálicos" },
-    { image: p4, alt: "Projeto 04: pergolado de canto em L para área gourmet e churrasqueira, ficha técnica" },
-    { image: p5, alt: "Projeto 05: pergolado de madeira para deck e piscina, ficha técnica" },
+    { image: f72, small: f72s, alt: "Projeto 72: pergolado quadrado borboleta para jardim, ficha técnica com vistas, lista de materiais e dimensões" },
+    { image: f72v, small: f72vs, alt: "Projeto 72: guia de montagem passo a passo, lista de corte e erros comuns" },
+    { image: f99, small: f99s, alt: "Projeto 99: pergolado sobre laje com vidro laminado para terraço, ficha técnica" },
+    { image: f99v, small: f99vs, alt: "Projeto 99: guia de montagem passo a passo, lista de corte e erros comuns" },
+    { image: f103, small: f103s, alt: "Projeto 103: pergolado autoportante com policarbonato para entrada da casa, ficha técnica" },
+    { image: f103v, small: f103vs, alt: "Projeto 103: guia de montagem passo a passo, lista de corte e erros comuns" },
   ];
 
   return (
@@ -88,6 +90,8 @@ const BonusSection = memo(() => {
                         <div className="rounded-xl overflow-hidden border-[3px] border-[#C08A57] bg-[#C08A57] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
                           <img
                             src={loadAll || index < 2 ? project.image : undefined}
+                            srcSet={loadAll || index < 2 ? `${project.small} 700w, ${project.image} 1000w` : undefined}
+                            sizes="(min-width: 1024px) 290px, (min-width: 768px) 430px, calc(100vw - 40px)"
                             alt={project.alt}
                             width={PROJECT_IMAGE_WIDTH}
                             height={PROJECT_IMAGE_HEIGHT}

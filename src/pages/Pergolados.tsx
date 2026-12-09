@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect } from "react";
 import HeroSection from "@/components/pergolados/HeroSection";
+import ChristmasBanner from "@/components/pergolados/ChristmasBanner";
 
 import ScrollAnimationWrapper from "@/components/ScrollAnimationWrapper";
 
@@ -42,6 +43,7 @@ const Pergolados = () => {
 
   return (
     <div className="min-h-screen font-inter">
+      <ChristmasBanner />
       {/* Deferred extras - only load after 2.5s to prioritize critical rendering */}
       {/* Notificações de compra desligadas nesta oferta: usam nomes inventados */}
       {false && isReadyForExtras && (

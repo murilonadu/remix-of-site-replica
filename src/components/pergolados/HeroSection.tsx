@@ -1,11 +1,8 @@
-import { Button } from "@/components/ui/button";
 import { Shield, Award, Clock, Users } from "lucide-react";
 import { useState, useEffect, memo } from "react";
+import hotmartSecure from "@/assets/hotmart-compra-segura.png";
 import productMockup from "@/assets/pergolados/mockup-carpinteiro-1000.webp";
 import productMockupSm from "@/assets/pergolados/mockup-carpinteiro-640.webp";
-import avatarAndre from "@/assets/testimonial-andre.webp";
-import avatarCarlos from "@/assets/testimonial-carlos.webp";
-import avatarFelipe from "@/assets/testimonial-felipe.webp";
 
 // LCP image dimensions for CLS prevention
 const HERO_IMAGE_WIDTH = 500;
@@ -87,22 +84,9 @@ const HeroSection = () => {
 
           <div className="flex items-center justify-center gap-0 mt-2 md:mt-8 hero-fade-up">
           
-            <div className="flex -space-x-3">
-              {[avatarAndre, avatarCarlos, avatarFelipe].map((src, i) =>
-            <img
-              key={i}
-              src={src}
-              alt="Aluno"
-              className="w-10 h-10 rounded-full border-2 border-background object-cover"
-              width={40}
-              height={40}
-              decoding="async" />
-
-            )}
-            </div>
-            <div className="flex items-center gap-1.5 ml-3 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
-              <Users className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-semibold text-primary">+645 Clientes</span>
+            <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30">
+              <Shield className="w-4 h-4 text-[#22C55E]" />
+              <span className="text-xs md:text-sm font-semibold text-[#22C55E]">Compra 100% segura e protegida</span>
             </div>
           </div>
 
@@ -142,7 +126,7 @@ const HeroSection = () => {
           <div className="mt-5 md:mt-10">
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <Button size="lg" className="relative bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-500 text-white font-bold text-lg md:text-xl py-6 md:py-8 rounded-2xl shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-105 border-2 border-green-400/50 px-4 md:px-[25px] animate-bounce" onClick={() => {
+              <button type="button" className="inline-flex items-center justify-center gap-2 whitespace-nowrap ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-primary hover:bg-primary/90 h-11 relative bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-500 text-white font-bold text-lg md:text-xl py-6 md:py-8 rounded-2xl shadow-2xl hover:shadow-green-500/50 transition-all duration-300 hover:scale-105 border-2 border-green-400/50 px-4 md:px-[25px] animate-bounce" onClick={() => {
               const targetSection = document.getElementById('para-quem');
               if (targetSection) {
                 const offset = 80;
@@ -157,12 +141,11 @@ const HeroSection = () => {
                   <span className="hidden md:inline">📖 ACESSAR PROJETOS AGORA</span>
                   <span className="md:hidden">ACESSAR PROJETOS AGORA</span>
                 </span>
-              </Button>
+              </button>
             </div>
-            <p className="mt-4 text-sm flex items-center justify-center gap-2 text-slate-50">
-              <Shield className="w-4 h-4 text-expandix-green" />
-              Compra 100% segura e protegida
-            </p>
+            <div className="flex items-center justify-center mt-4">
+              <img src={hotmartSecure} alt="Compra Segura" width={238} height={28} className="h-7 w-auto" decoding="async" />
+            </div>
           </div>
 
         </div>
